@@ -1,0 +1,105 @@
+### ============================================
+### VARIABLES - Change these as needed
+### ============================================
+@baseUrl = http://localhost:5071
+@contentType = application/json
+
+### ============================================
+### PUBLIC ENDPOINTS (No Authentication Required)
+### ============================================
+
+### 1. Get all games
+GET {{baseUrl}}/games
+
+###
+
+### 2. Get all genres
+GET {{baseUrl}}/genres
+
+###
+
+### 3. Get game by ID
+GET {{baseUrl}}/games/3
+
+###
+
+### ============================================
+### AUTHENTICATION ENDPOINTS
+### ============================================
+
+### 4. Register a new user
+# @name register
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+    "email": "amin@gmail.com",
+    "username": "amin",
+    "password": "Test@1234"
+}
+
+###
+
+### 5. Login to get JWT token
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+    "usernameOrEmail": "amin@gmail.com",
+    "password": "Test@1234"
+}
+
+###
+
+### 6. Extract token from login response
+@authToken = {{login.response.body.token}}
+
+### Debug: Show the token (remove after testing)
+@debugToken = {{authToken}}
+
+###
+
+### ============================================
+### PROTECTED ENDPOINTS (Require Authentication)
+### ============================================
+
+### 7. Create a new game (REQUIRES TOKEN)
+POST {{baseUrl}}/games
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{
+    "name": "Elden Ring",
+    "genreId": 3,
+    "price": 45.85,
+    "releaseDate": "2021-01-01"
+}
+
+###
+
+### 8. Update a game (REQUIRES TOKEN)
+PUT {{baseUrl}}/games/2
+Authorization: Bearer {{authToken}}
+Content-Type: {{contentType}}
+
+{ 
+    "name": "God of War Ragnarok",
+    "genreId": 2,
+    "price": 49.99,
+    "releaseDate": "2024-01-01"
+}
+
+###
+
+### 9. Delete a game (REQUIRES TOKEN)
+DELETE {{baseUrl}}/games/3
+Authorization: Bearer {{authToken}}
+
+###
+
+### 10. Get current user info (REQUIRES TOKEN)
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{authToken}}
+
+###
