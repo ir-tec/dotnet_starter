@@ -77,4 +77,7 @@ ehthumbs.db
 # Temporary files
 *.tmp
 *.temp
-*.cache
+*.cachebin/
+obj/
+**/bin/
+**/obj/
