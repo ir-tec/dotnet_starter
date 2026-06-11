@@ -1,0 +1,80 @@
+# Build outputs
+/bin/
+/obj/
+/packages/
+/artifacts/
+*.dll
+*.exe
+*.pdb
+*.so
+*.dylib
+
+# User-specific files
+/.vs/
+/.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / ReSharper
+*.DotSettings.user
+*.DotSettings
+/_ReSharper.Caches/
+
+# Test results
+/TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Logs and runtime files
+*.log
+*.binlog
+*.nupkg
+*.snupkg
+
+# Publishing profiles
+/Properties/PublishProfiles/*.pubxml.user
+/Properties/PublishProfiles/*.pubxml.user.*
+
+# Entity Framework
+/Migrations/*.Designer.cs
+!/Migrations/*.Designer.cs   # Keep migration snapshots but exclude designer files? Actually keep both
+# Better approach - keep all migration files but exclude temporary ones
+/Migrations/*.sql
+/Migrations/*.txt
+
+# Node.js (if using JavaScript tools)
+/node_modules/
+npm-debug.log
+yarn-error.log
+
+# VS Code
+/.vscode/
+*.code-workspace
+
+# macOS
+.DS_Store
+__pycache__/
+*.pyc
+
+# Linux
+*~
+*.swp
+
+# Windows
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Database files
+*.mdf
+*.ldf
+*.db
+*.sqlite
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
